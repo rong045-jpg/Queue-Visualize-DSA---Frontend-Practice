@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queue Data Structure - Interactive Slideshow</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-stream"></i> Queue Data Structure</h1>
+        <p class="subtitle">
+          Understanding Queue Operations and the Importance of Initialization
+        </p>
+      </header>
+
+      <div class="content-wrapper">
+        <div class="slideshow-container">
+          <div class="slide active" id="slide1">
+            <h2 class="slide-title">What is a Queue?</h2>
+            <div class="slide-content">
+              <p>
+                A queue is a
+                <span class="highlight">First-In-First-Out (FIFO)</span> data
+                structure, similar to a line of people waiting for service.
+              </p>
+              <ul>
+                <li>
+                  Elements are added at the
+                  <span class="highlight">Rear</span> (enqueue/insert)
+                </li>
+                <li>
+                  Elements are removed from the
+                  <span class="highlight">Front</span> (dequeue/remove)
+                </li>
+                <li>Example: Print job queue, Customer service line</li>
+              </ul>
+              <div class="code-block">
+                <span class="code-keyword">class</span>
+                <span class="code-function">MyQueue</span> {<br />
+                &nbsp;&nbsp;<span class="code-keyword">private</span>:<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">int</span>
+                <span class="code-variable">A</span>[10];
+                <span class="code-comment">// Array to store elements</span
+                ><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">int</span>
+                <span class="code-variable">Front</span>;
+                <span class="code-comment">// Front pointer</span><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">int</span>
+                <span class="code-variable">Rear</span>;
+                <span class="code-comment">// Rear pointer</span><br />
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="slide2">
+            <h2 class="slide-title">The initializeQ() Function</h2>
+            <div class="slide-content">
+              <p>
+                The <span class="highlight">initializeQ()</span> function sets
+                up the queue to an empty state before use.
+              </p>
+              <div class="code-block">
+                <span class="code-keyword">void</span>
+                <span class="code-function">MyQueue::initializeQ</span>() {<br />
+                &nbsp;&nbsp;<span class="code-variable">Front</span> =
+                <span class="code-number">-1</span>;<br />
+                &nbsp;&nbsp;<span class="code-variable">Rear</span> =
+                <span class="code-number">-1</span>;<br />
+                }
+              </div>
+              <p>
+                Why -1? This special value indicates the queue is
+                <span class="highlight">empty</span>.
+              </p>
+              <ul>
+                <li>
+                  All queue operations check for -1 to determine if queue is
+                  empty
+                </li>
+                <li>When both Front and Rear are -1, the queue is empty</li>
+                <li>This is the starting point for all queue operations</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slide" id="slide3">
+            <h2 class="slide-title">The Problem: Garbage Values</h2>
+            <div class="slide-content">
+              <p>
+                When you create a queue object without initialization,
+                <span class="garbage-value"
+                  >Front and Rear contain garbage values</span
+                >
+                - random leftover data from memory.
+              </p>
+              <div class="code-block">
+                <span class="code-keyword">int</span>
+                <span class="code-variable">main</span>() {<br />
+                &nbsp;&nbsp;<span class="code-function">MyQueue</span>
+                <span class="code-variable">MyQ1</span>;
+                <span class="code-comment"
+                  >// Front = ???, Rear = ??? (GARBAGE!)</span
+                ><br />
+                &nbsp;&nbsp;<span class="code-comment"
+                  >// Without initializeQ():</span
+                ><br />
+                &nbsp;&nbsp;<span class="code-comment"
+                  >// Front could be 12456, Rear could be -999</span
+                ><br />
+                &nbsp;&nbsp;<span class="code-comment"
+                  >// Or any other random numbers!</span
+                ><br />
+                }
+              </div>
+              <p>These garbage values cause:</p>
+              <ul>
+                <li>Incorrect queue operations</li>
+                <li>Possible program crashes</li>
+                <li>Unpredictable behavior</li>
+                <li>Hard-to-find bugs</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slide" id="slide4">
+            <h2 class="slide-title">How Queue Operations Work</h2>
+            <div class="slide-content">
+              <p>
+                <span class="highlight">Insert Operation:</span> Adds element at
+                Rear
+              </p>
+              <div class="code-block">
+                <span class="code-keyword">void</span>
+                <span class="code-function">Insert</span>(<span
+                  class="code-keyword"
+                  >int</span
+                >
+                <span class="code-variable">value</span>) {<br />
+                &nbsp;&nbsp;<span class="code-keyword">if</span> (<span
+                  class="code-variable"
+                  >Rear</span
+                >
+                == <span class="code-number">-1</span> &&
+                <span class="code-variable">Front</span> ==
+                <span class="code-number">-1</span>) {<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"
+                  >// First element</span
+                ><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-variable">Front</span>
+                = <span class="code-variable">Rear</span> =
+                <span class="code-number">0</span>;<br />
+                &nbsp;&nbsp;}<br />
+                &nbsp;&nbsp;<span class="code-keyword">else</span> {<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-variable">Rear</span
+                >++;<br />
+                &nbsp;&nbsp;}<br />
+                &nbsp;&nbsp;<span class="code-variable">A</span>[<span
+                  class="code-variable"
+                  >Rear</span
+                >] = <span class="code-variable">value</span>;<br />
+                }
+              </div>
+              <p>
+                <span class="highlight">Remove Operation:</span> Removes element
+                from Front
+              </p>
+              <div class="code-block">
+                <span class="code-keyword">void</span>
+                <span class="code-function">Remove</span>() {<br />
+                &nbsp;&nbsp;<span class="code-keyword">if</span> (<span
+                  class="code-variable"
+                  >Front</span
+                >
+                == <span class="code-variable">Rear</span>) {<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"
+                  >// Last element</span
+                ><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-variable">Front</span>
+                = <span class="code-variable">Rear</span> =
+                <span class="code-number">-1</span>;<br />
+                &nbsp;&nbsp;}<br />
+                &nbsp;&nbsp;<span class="code-keyword">else</span> {<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-variable">Front</span
+                >++;<br />
+                &nbsp;&nbsp;}<br />
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="slide5">
+            <h2 class="slide-title">Real-World Example</h2>
+            <div class="slide-content">
+              <p>
+                Think of a queue like a
+                <span class="highlight">ticket counter line</span>:
+              </p>
+              <ul>
+                <li>
+                  <span class="highlight">initializeQ()</span> = Opening the
+                  counter with no customers
+                </li>
+                <li>
+                  <span class="highlight">Insert()</span> = New customer joins
+                  at the end of the line
+                </li>
+                <li>
+                  <span class="highlight">Remove()</span> = Customer at front
+                  gets ticket and leaves
+                </li>
+                <li>
+                  <span class="highlight">Front == Rear</span> = Only one
+                  customer in line
+                </li>
+                <li>
+                  <span class="highlight">Front == -1 && Rear == -1</span> = No
+                  customers (counter closed)
+                </li>
+              </ul>
+              <p>
+                Without proper initialization (opening the counter properly):
+              </p>
+              <ul>
+                <li>You might think there are customers when there aren't</li>
+                <li>You might serve the wrong customer first</li>
+                <li>The line management system breaks down</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slide-nav">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+              <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+              Next <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="slide-indicator">
+            <span class="indicator-dot active" onclick="goToSlide(0)"></span>
+            <span class="indicator-dot" onclick="goToSlide(1)"></span>
+            <span class="indicator-dot" onclick="goToSlide(2)"></span>
+            <span class="indicator-dot" onclick="goToSlide(3)"></span>
+            <span class="indicator-dot" onclick="goToSlide(4)"></span>
+          </div>
+        </div>
+
+        <div class="visualization-container">
+          <h2 class="queue-title">Queue Visualization</h2>
+
+          <div class="pointers">
+            <div class="pointer">
+              <div class="pointer-label">Front Pointer:</div>
+              <div class="pointer-value" id="frontValue">-1</div>
+            </div>
+            <div class="pointer">
+              <div class="pointer-label">Rear Pointer:</div>
+              <div class="pointer-value" id="rearValue">-1</div>
+            </div>
+          </div>
+
+          <div class="queue-container" id="queueContainer">
+            <!-- Queue boxes will be generated by JavaScript -->
+          </div>
+
+          <div class="queue-controls">
+            <button class="control-btn" onclick="initializeQueue()">
+              <i class="fas fa-redo"></i> Initialize Queue
+            </button>
+            <button
+              class="control-btn"
+              onclick="insertElement()"
+              id="insertBtn"
+            >
+              <i class="fas fa-plus"></i> Insert Element
+            </button>
+            <button
+              class="control-btn"
+              onclick="removeElement()"
+              id="removeBtn"
+            >
+              <i class="fas fa-minus"></i> Remove Element
+            </button>
+            <button class="control-btn" onclick="simulateGarbage()">
+              <i class="fas fa-trash"></i> Simulate Garbage
+            </button>
+          </div>
+
+          <div class="status-panel">
+            <div class="status-title">Current Status</div>
+            <div class="status-content" id="statusText">
+              Queue initialized. Front = -1, Rear = -1. Queue is empty.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Queue Data Structure Visualization | Created to demonstrate the
+          importance of initializeQ()
+        </p>
+        <p>
+          Use the controls to interact with the queue and see how initialization
+          affects operations
+        </p>
+      </footer>
+
+      <script src="script.js"></script>
+    </div>
+  </body>
+</html>
